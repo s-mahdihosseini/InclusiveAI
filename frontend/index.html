@@ -321,8 +321,10 @@ const state = { auto: "data", aug: "data", own: 0, mp_low: 0, mp_high: 0, lam_a:
 let META = null, LAST = null, charts = {}, timer = null, reqId = 0;
 
 const pct = (x, d = 1) => (x == null || !isFinite(x)) ? "–" : (100 * x).toFixed(d) + "%";
-const sgnPct = (x, d = 0) => (x >= 0 ? "+" : "−") + Math.abs(100 * x).toFixed(d) + "%";
-const sgnPP = (x, d = 1) => (x >= 0 ? "+" : "−") + Math.abs(100 * x).toFixed(d) + " pp";
+// A value that rounds to zero is shown as 0 with no sign (the pre-AI preset differs from the baseline only by solver noise).
+const signed = (x, d, unit) => { const v = Math.abs(100 * x).toFixed(d); return (Number(v) === 0 ? "" : (x >= 0 ? "+" : "−")) + v + unit; };
+const sgnPct = (x, d = 0) => signed(x, d, "%");
+const sgnPP = (x, d = 1) => signed(x, d, " pp");
 const esc = s => String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;");
 function chip(delta, text, eps, goodWhenDown = true) {
   const cls = Math.abs(delta) < eps ? "flat" : ((delta > 0) === goodWhenDown ? "up" : "down");
@@ -541,8 +543,10 @@ function render(out) {
 
   // who gains
   const labels = out.percentile_labels;
-  const dl = S.percentiles.labor.map((x, i) => 100 * (x - B.percentiles.labor[i]) / B.percentiles.total[i]);
-  const dk = S.percentiles.capital.map((x, i) => 100 * (x - B.percentiles.capital[i]) / B.percentiles.total[i]);
+  // Snap solver noise (1e-12 of a percent in the pre-AI preset) to exactly zero.
+  const snap = v => Math.abs(v) < 1e-6 ? 0 : v;
+  const dl = S.percentiles.labor.map((x, i) => snap(100 * (x - B.percentiles.labor[i]) / B.percentiles.total[i]));
+  const dk = S.percentiles.capital.map((x, i) => snap(100 * (x - B.percentiles.capital[i]) / B.percentiles.total[i]));
   const dt = dl.map((x, i) => x + dk[i]);
   drawChart("chGroups", {
     type: "bar",
@@ -555,7 +559,8 @@ function render(out) {
         borderColor: "#fff", borderWidth: 1, order: 1, maxBarThickness: 46 },
     ]},
     options: opts({
-      y: { stacked: true, grid: { color: "#efeae0" }, border: { display: false }, ticks: { callback: v => v + "%" } },
+      y: { stacked: true, grid: { color: "#efeae0" }, border: { display: false }, suggestedMin: -10, suggestedMax: 10,
+           ticks: { callback: v => v + "%" } },
       x: { stacked: true, grid: { display: false }, border: { color: C.line } },
     }, ctx => ` ${ctx.dataset.label}: ${ctx.parsed.y >= 0 ? "+" : ""}${ctx.parsed.y.toFixed(1)}%`),
   });
