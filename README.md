@@ -13,7 +13,7 @@ pinned: false
 An interactive general-equilibrium model of how AI shapes the distribution of
 prosperity. Visitors answer four questions about AI; the site solves the model
 and compares the pre-AI and post-AI long-run steady states.
-Companion site to *AI and the Distribution of Prosperity*.
+Companion site to [*AI and the Distribution of Prosperity*](https://s-mahdihosseini.github.io/InequalityReport/AI%20and%20the%20Distribution%20of%20Prosperity.pdf).
 
 The model builds on Moll, Rachel and Restrepo (2022) and uses the reviewed
 `model/ai_mrr_reviewed` implementation: automation and fixed-proportions worker
