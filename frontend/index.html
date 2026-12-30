@@ -63,16 +63,15 @@
   .bar nav a:hover { color: #fff; border-color: var(--navy-line); }
   .bar nav a.active { color: var(--navy); background: #fff; }
 
-  .hero { position: relative; z-index: 1; max-width: 1360px; margin: 0 auto; padding: 34px 40px 64px;
-          display: grid; grid-template-columns: 1.15fr 1fr; gap: 48px; align-items: center; }
-  @media (max-width: 1000px) { .hero { grid-template-columns: 1fr; gap: 30px; } }
+  .hero { position: relative; z-index: 1; max-width: 1360px; margin: 0 auto; padding: 34px 40px 64px; }
+  .hero > div { max-width: 780px; }
   .kicker { display: inline-flex; align-items: center; gap: 8px; font-size: .72rem; font-weight: 700; letter-spacing: 1.6px;
             text-transform: uppercase; color: var(--gold); }
   .kicker::before { content: ""; width: 22px; height: 2px; background: var(--gold); }
   .hero h1 { font-family: var(--serif); font-weight: 700; font-size: clamp(2.1rem, 4.4vw, 3.5rem); line-height: 1.05;
              letter-spacing: -1px; margin: 14px 0 18px; }
   .hero h1 em { font-style: italic; color: var(--gold); font-weight: 600; }
-  .hero p.lede { font-family: var(--serif); font-size: 1.18rem; line-height: 1.6; color: rgba(255,255,255,.82); max-width: 620px;
+  .hero p.lede { font-family: var(--serif); font-size: 1.18rem; line-height: 1.6; color: rgba(255,255,255,.82); max-width: 680px;
                  text-align: justify; hyphens: auto; }
   .hero .cta { margin-top: 26px; display: inline-flex; align-items: center; gap: 10px; background: var(--gold); color: var(--navy);
                font-weight: 700; font-size: .9rem; padding: 12px 20px; border-radius: 999px; text-decoration: none; }
@@ -86,15 +85,7 @@
   .paper .ttl { font-family: var(--serif); font-size: 1.42rem; font-weight: 700; letter-spacing: -.3px; line-height: 1.2; }
   .paper .pdf { font-size: .92rem; font-weight: 700; color: var(--gold); white-space: nowrap; }
 
-  .pipeline { display: grid; grid-template-columns: 1fr auto 1fr auto 1fr; align-items: stretch; gap: 10px; }
-  @media (max-width: 560px) { .pipeline { grid-template-columns: 1fr; } .pipeline .arrow { transform: rotate(90deg); justify-self: center; } }
-  .step { background: rgba(255,255,255,.06); border: 1px solid var(--navy-line); border-radius: var(--r); padding: 18px 16px;
           backdrop-filter: blur(4px); }
-  .step .n { font-size: .68rem; font-weight: 700; letter-spacing: 1.3px; color: var(--gold); }
-  .step h3 { font-family: var(--serif); font-size: 1.12rem; margin: 8px 0 6px; }
-  .step p { font-size: .8rem; line-height: 1.45; color: rgba(255,255,255,.7); }
-  .step svg { display: block; margin-bottom: 10px; }
-  .arrow { align-self: center; color: rgba(255,255,255,.45); font-size: 1.4rem; }
 
   /* ---------------- layout ---------------- */
   main { max-width: 1360px; margin: -34px auto 0; padding: 0 40px 70px; position: relative; z-index: 2; }
@@ -146,11 +137,6 @@
   .key { display: inline-flex; align-items: center; gap: 5px; }
   .key i { width: 9px; height: 9px; border-radius: 2px; display: inline-block; }
 
-  .mp-row { display: grid; grid-template-columns: 92px 1fr 64px; align-items: center; gap: 8px; font-size: .72rem; color: var(--ink2); margin-top: 6px; }
-  .mp-bar { height: 10px; background: var(--line2); border-radius: 6px; position: relative; overflow: hidden; }
-  .mp-bar span { position: absolute; left: 0; top: 0; bottom: 0; background: var(--markdown); border-radius: 6px; transition: width .35s; }
-  .mp-bar em { position: absolute; top: -3px; bottom: -3px; width: 2px; background: var(--ink); transition: left .35s; }
-  .mp-row b { text-align: right; color: var(--ink); font-variant-numeric: tabular-nums; }
 
   details.adv { padding: 14px 20px; font-size: .8rem; }
   details.adv summary { cursor: pointer; font-weight: 600; color: var(--ink2); list-style: none; display: flex; justify-content: space-between; }
@@ -209,27 +195,9 @@
   .legend i.dot { border-radius: 50%; background: var(--ink); width: 9px; height: 9px; }
   .chartbox { position: relative; height: 320px; }
   .note { font-size: .72rem; color: var(--mute); margin-top: 10px; line-height: 1.45; }
-  .grid2 { display: grid; grid-template-columns: minmax(0,1fr) minmax(0,1fr); gap: 18px; }
-  .grid2 .panel { margin-top: 18px; }
-  @media (max-width: 1250px) { .grid2 { grid-template-columns: minmax(0,1fr); } }
-  svg.ribbon { width: 100%; display: block; }
-  svg.ribbon path, svg.ribbon rect { transition: d .5s, x .5s, width .5s; }
 
-  details.hood { margin-top: 18px; }
-  details.hood > summary { cursor: pointer; list-style: none; padding: 18px 24px; font-family: var(--serif); font-size: 1.15rem; font-weight: 700;
                            display: flex; justify-content: space-between; align-items: center; }
-  details.hood > summary span { font-family: var(--sans); font-size: .76rem; font-weight: 500; color: var(--mute); }
-  details.hood[open] > summary { border-bottom: 1px solid var(--line); }
-  .hood-body { padding: 18px 24px 22px; display: grid; grid-template-columns: 1fr 1fr; gap: 26px; }
-  @media (max-width: 1000px) { .hood-body { grid-template-columns: 1fr; } }
-  .hood-body > div { min-width: 0; }
   .table-scroll { width: 100%; overflow-x: auto; }
-  #tblParams { min-width: 700px; }
-  #tblParams th, #tblParams td { white-space: nowrap; }
-  .mapping { grid-column: 1 / -1; font-size: .8rem; line-height: 1.6; color: var(--ink2); }
-  .mapping p + p { margin-top: 9px; }
-  .mapping .equation { font-family: var(--serif); font-size: .95rem; overflow-wrap: anywhere; }
-  .hood-body h4 { font-size: .8rem; font-weight: 700; margin-bottom: 8px; }
   table.t { width: 100%; border-collapse: collapse; font-size: .78rem; font-variant-numeric: tabular-nums; }
   table.t th, table.t td { padding: 7px 6px; border-bottom: 1px solid var(--line2); text-align: right; white-space: nowrap; }
   table.t th:first-child, table.t td:first-child { text-align: left; white-space: normal; }
@@ -275,22 +243,6 @@
         returns, and inequality.</p>
       <a class="cta" href="#answers">Start with question 1 <span aria-hidden="true">↓</span></a>
     </div>
-    <div class="pipeline" aria-label="How the page works">
-      <div class="step">
-        <svg width="34" height="34" viewBox="0 0 34 34" fill="none" stroke="#e0a12f" stroke-width="2"><circle cx="17" cy="17" r="13"/><path d="M12.5 13.5a4.5 4.5 0 1 1 6.3 4.1c-1.2.5-1.8 1.4-1.8 2.6v.8M17 25v.5" stroke-linecap="round"/></svg>
-        <div class="n">01</div><h3>Your beliefs</h3><p>Who is automated, who is augmented, who owns AI, how much employer power.</p>
-      </div>
-      <div class="arrow">→</div>
-      <div class="step">
-        <svg width="34" height="34" viewBox="0 0 34 34" fill="none" stroke="#e0a12f" stroke-width="2" stroke-linecap="round"><path d="M6 10h22M6 17h22M6 24h22"/><circle cx="12" cy="10" r="2.6" fill="#0f1d33"/><circle cx="22" cy="17" r="2.6" fill="#0f1d33"/><circle cx="15" cy="24" r="2.6" fill="#0f1d33"/></svg>
-        <div class="n">02</div><h3>Model parameters</h3><p>Exposure across ten wage deciles, markdowns, and the share of households that own equity.</p>
-      </div>
-      <div class="arrow">→</div>
-      <div class="step">
-        <svg width="34" height="34" viewBox="0 0 34 34" fill="none" stroke="#e0a12f" stroke-width="2" stroke-linecap="round"><path d="M5 28h24"/><path d="M8 28V19M14 28V14M20 28V17M26 28V7"/></svg>
-        <div class="n">03</div><h3>Long-run outcome</h3><p>Wages, returns to capital, and who ends up with labor and capital income.</p>
-      </div>
-    </div>
   </section>
 </div>
 
@@ -321,67 +273,27 @@
           <span><i class="dot"></i>Total</span>
         </div>
         <div class="chartbox"><canvas id="chGroups"></canvas></div>
-        <p class="note">Groups are percentiles of each economy's own income distribution. Capital income includes the
-          profits paid to equity owners (wage-markdown profits and product-markup profits).</p>
       </div>
 
-      <div class="grid2">
-        <div class="card panel">
-          <h2>Where output goes</h2>
-          <p class="dek">Shares of output before and with AI.</p>
-          <div class="legend">
-            <span><i style="background:var(--labor)"></i>Labor</span>
-            <span><i style="background:var(--capital)"></i>Ordinary capital</span>
-            <span><i style="background:var(--markdown)"></i>Markdown profits</span>
-            <span><i style="background:var(--other)"></i>Markup profits</span>
-          </div>
-          <svg class="ribbon" id="ribbon" viewBox="0 0 440 206" role="img" aria-label="Factor shares before and with AI"></svg>
-          <p class="note" id="ribbonNote">Markdown profits: labor’s value above the wages paid. Markup profits: prices above cost.</p>
-        </div>
-        <div class="card panel">
-          <h2>Wages by occupation</h2>
-          <p class="dek">Percent wage change by pre-AI wage decile.</p>
-          <div class="chartbox" style="height:248px"><canvas id="chWages"></canvas></div>
-        </div>
-      </div>
 
-      <details class="card hood">
-        <summary>Under the hood <span>inequality measures, returns, and every parameter your answers set</span></summary>
-        <div class="hood-body">
-          <div><h4>Inequality and returns</h4><div class="table-scroll"><table class="t" id="tblIneq"></table></div></div>
-          <div><h4>Technology and adoption by wage decile</h4><div class="table-scroll"><table class="t" id="tblParams"></table></div><p class="note" id="paramNote"></p></div>
-          <div class="mapping">
-            <h4>From the controls to the equations</h4>
-            <p>For occupation group <var>j</var>, the task data give automation potential <var>d<sub>j</sub></var> and time-saving potential <var>e<sub>j</sub></var> on the remaining tasks. Questions 1–2 change these profiles while keeping each average fixed, using occupation production weights <var>η<sub>j</sub></var>. The selected task tier determines both profiles.</p>
-            <p class="equation">α<sub>j</sub> = α<sub>0</sub> + (1 − α<sub>0</sub>) λ<sub>A</sub>d<sub>j</sub>; &nbsp; s<sub>j</sub> = λ<sub>P</sub>e<sub>j</sub>; &nbsp; G<sub>j</sub> = 1 / (1 − s<sub>j</sub>); &nbsp; m<sub>j</sub> = c<sub>P</sub>s<sub>j</sub>.</p>
-            <p><var>α<sub>j</sub></var> is the share of tasks for which automation is feasible. Firms choose the fraction <var>θ<sub>j</sub></var> to automate and the fraction <var>z<sub>j</sub></var> of remaining tasks to augment. <var>G<sub>j</sub></var> is the augmentation productivity multiplier; <var>m<sub>j</sub></var> is the capital required per unit of augmented task output.</p>
-            <p>The wage-sharing setting <var>ξ</var> determines the wage markdown before the employer-power adjustments:</p>
-            <p class="equation">τ<sub>j</sub><sup>ξ</sup> = 1 − (1 − τ<sub>j0</sub>)G<sub>j</sub><sup>ξ − 1</sup>; &nbsp; τ<sub>j</sub> = min{0.95, M<sub>j</sub>τ<sub>j</sub><sup>ξ</sup>}; &nbsp; w<sub>j</sub> = (1 − τ<sub>j</sub>)ω<sub>j</sub>.</p>
-            <p><var>ω<sub>j</sub></var> is labor’s marginal resource value. The firm’s labor payment is <var>w<sub>j</sub> = (1 − τ<sub>j</sub>)ω<sub>j</sub></var>. Adoption uses the value of a worker’s time:</p>
-            <p class="equation">Automation: R &lt; ω<sub>j</sub> / ψ<sub>j0</sub>; &nbsp; Augmentation: Rm<sub>j</sub> &lt; [ω<sub>j</sub> / ψ<sub>j0</sub>](1 − 1/G<sub>j</sub>).</p>
-            <p>Here <var>R</var> is the capital rental and <var>ψ<sub>j0</sub></var> is baseline labor productivity. Employment is fixed within each occupation. At fixed capital, a larger markdown shifts income from workers to owners and leaves task allocation unchanged. It can change adoption through saving, capital accumulation, and the resulting resource values. At <var>ξ</var> = 1, the wage-sharing rule preserves the baseline markdown. Question 4 adds multipliers <var>M<sub>j</sub></var> for deciles 1–4 and 9–10; the middle four deciles use their geometric mean. The central answers set both multipliers to one. Question 3 sets equity participation <var>χ</var>, with an optional exact value under Advanced. The paper presets use these same equations and calibration.</p>
-          </div>
-        </div>
-      </details>
 
       <div class="card how" id="how">
         <h2>How the model works</h2>
         <div class="how-grid">
           <div class="how-item"><div class="q-icon"></div><h3>Tasks</h3>
-            <p>Workers in ten wage groups perform tasks. Capital can take over a task (automation) or help a worker do it
-              faster (augmentation); firms adopt either when it costs less than the labor time it frees. Questions 1–2 shift
-              these opportunities across wage groups (task data: O*NET, Eloundou et al., Hosseini and Lichtinger).</p></div>
+            <p>Workers in ten wage groups perform tasks. Capital can take over a task or help a worker do it faster;
+              firms adopt either when it costs less than the labor time it frees.</p></div>
           <div class="how-item"><div class="q-icon c4"></div><h3>Wages and profits</h3>
-            <p>Workers receive a fraction of labor’s value; the rest is markdown profit, which changes saving and capital
-              accumulation. Question 4 sets employer power by wage group. Firms also charge a product markup worth
-              3 percent of output.</p></div>
+            <p>Workers receive a fraction of labor’s value; the rest is profit for owners, which raises saving and the
+              capital stock. Question 4 sets employer power by wage group.</p></div>
           <div class="how-item"><div class="q-icon c3"></div><h3>Ownership</h3>
-            <p>Capital and profits are risky equity held by the households with access to it; the rest hold safe bonds.
-              Returns and saving determine who owns what. Question 3 sets the share with access.</p></div>
+            <p>Capital and profits are risky equity, held only by households with access; the rest hold safe bonds.
+              Question 3 sets who has access.</p></div>
           <div class="how-item"><div class="q-icon" style="background:#eef0f4;color:#4a5262"></div><h3>The comparison</h3>
-            <p>Built on Moll, Rachel, and Restrepo (2022). Each result compares the calibrated pre-AI economy with the
-              long-run equilibrium under your assumptions; the paper’s scenarios are available as presets.</p></div>
+            <p>Built on Moll, Rachel, and Restrepo (2022). Each result compares the pre-AI economy with the long-run
+              equilibrium under your assumptions.</p></div>
         </div>
+        <p class="note">Task data: O*NET, Eloundou et al. (2024), and Hosseini and Lichtinger (2026).</p>
       </div>
     </section>
   </div>
@@ -447,7 +359,7 @@ function buildQuestions() {
     } else {
       html += dialHTML(Q.id, Q.options);
     }
-    if (Q.has_data_option) html += `<button type="button" class="pill" data-datafor="${Q.id}"><span class="box"></span>Use the pattern in the task data</button>`;
+    if (Q.has_data_option) html += `<button type="button" class="pill" data-datafor="${Q.id}"><span class="box"></span>Default (task data)</button>`;
     html += `<div class="preview" id="pv-${Q.id}"></div></div>`;
   });
   html += `<div class="card"><details class="adv"><summary>Advanced: technology, wages, and ownership</summary>
@@ -522,7 +434,7 @@ function syncControls() {
       const w = d.querySelector(".dial-track").clientWidth - 28, pos = 14 + (v + 2) / 4 * w, mid = 14 + w / 2;
       fill.style.left = Math.min(pos, mid) + "px"; fill.style.width = Math.abs(pos - mid) + "px";
     }
-    d.querySelector(".dial-value").textContent = isCustom ? `Custom participation: ${pct(state.chi, 1)}` : (isData ? "Following the task data" : opts[v + 2]);
+    d.querySelector(".dial-value").textContent = isCustom ? `Custom participation: ${pct(state.chi, 1)}` : (isData ? "Default" : opts[v + 2]);
   });
   document.querySelectorAll("[data-datafor]").forEach(p => p.classList.toggle("on", state[p.dataset.datafor] === "data"));
   ["lam_a", "lam_p", "c_p", "xi"].forEach(id => { document.getElementById(id).value = state[id]; document.getElementById("v-" + id).textContent = state[id].toFixed(2); });
@@ -568,14 +480,6 @@ function renderOwnPreview() {
   const el = document.getElementById("pv-own");
   if (el) el.innerHTML = `<div class="cap"><span><b>${pct(chi, 1)} of households</b> have equity access</span><span>baseline: 6.6%</span></div>` + s;
 }
-function renderMPPreview(D) {
-  const max = 0.3, row = (label, base, now) =>
-    `<div class="mp-row"><span>${label}</span><div class="mp-bar"><span style="width:${Math.min(100, 100 * now / max)}%"></span>
-      <em style="left:${Math.min(100, 100 * base / max)}%" title="before AI"></em></div><b>${(100 * now).toFixed(0)}¢</b></div>`;
-  document.getElementById("pv-mp").innerHTML =
-    `<div class="cap"><span><b>Employer share of labor’s resource value</b></span><span class="key"><i style="background:${C.ink};width:2px"></i>before AI</span></div>` +
-    row("Low-wage jobs", D.markdown_baseline[0], D.markdown[0]) + row("High-wage jobs", D.markdown_baseline[9], D.markdown[9]);
-}
 
 // ============================================================ solve
 async function solve() {
@@ -598,7 +502,7 @@ async function solve() {
 // ============================================================ render
 function render(out) {
   const B = out.baseline, S = out.scenario, D = out.deciles;
-  renderProfilePreviews(D); renderMPPreview(D); renderOwnPreview();
+  renderProfilePreviews(D); renderOwnPreview();
 
   // verdict
   const dG = S.gini.total - B.gini.total;
@@ -646,69 +550,6 @@ function render(out) {
     }, ctx => ` ${ctx.dataset.label}: ${ctx.parsed.y >= 0 ? "+" : ""}${ctx.parsed.y.toFixed(1)}%`),
   });
 
-  drawRibbon(B.shares, S.shares);
-  document.getElementById("ribbonNote").innerHTML =
-    `With AI, ordinary capital earns ${pct(S.shares.ordinary_capital, 1)} of output: ${pct(S.shares.automation_capital, 1)} from fully automated
-     tasks and <b>${pct(S.shares.augmentation_capital, 1)}</b> from capital that augments workers. Markdown profits are the gap between
-     labor’s resource value and wage payments; markup profits come from firms pricing above cost.`;
-
-  // wages (lollipop)
-  const wc = D.wage_change.map(x => 100 * x);
-  drawChart("chWages", {
-    type: "bar",
-    data: { labels: wc.map((_, i) => String(i + 1)), datasets: [
-      { type: "line", label: "Wage change", data: wc, showLine: false, pointRadius: 7, pointHoverRadius: 9,
-        pointBackgroundColor: wc.map(v => v >= 0 ? C.labor : C.markdown), pointBorderColor: "#fff", pointBorderWidth: 2, order: 0 },
-      { label: "stem", data: wc, backgroundColor: wc.map(v => v >= 0 ? "rgba(37,99,168,.35)" : "rgba(194,65,12,.35)"),
-        barThickness: 3, order: 1 },
-    ]},
-    options: opts({
-      y: { grid: { color: "#efeae0" }, border: { display: false }, ticks: { callback: v => v + "%" } },
-      x: { grid: { display: false }, border: { color: C.line }, title: { display: true, text: "Occupation wage decile (1 = lowest paid)" } },
-    }, ctx => ctx.dataset.label === "stem" ? null : ` Decile ${ctx.dataIndex + 1}: ${ctx.parsed.y >= 0 ? "+" : ""}${ctx.parsed.y.toFixed(1)}%`),
-  });
-
-  // tables
-  const g3 = x => x.toFixed(3);
-  const rows = [
-    ["Labor-income Gini", B.gini.labor, S.gini.labor, g3, 0, true],
-    ["Capital-income Gini", B.gini.capital, S.gini.capital, g3, 0, true],
-    ["Total-income Gini", B.gini.total, S.gini.total, g3, 0, true],
-    ["Net-worth Gini", B.gini.wealth, S.gini.wealth, g3, 0, true],
-    ["Top 1% income share", B.top1_income, S.top1_income, x => pct(x), 1, true],
-    ["Top 1% equity share", B.top1_equity, S.top1_equity, x => pct(x), 1, true],
-    ["Top 10% equity share", B.top10_equity, S.top10_equity, x => pct(x), 1, true],
-    ["Top 1% net-worth share", B.top1_wealth, S.top1_wealth, x => pct(x), 1, true],
-    ["Top 10% net-worth share", B.top10_wealth, S.top10_wealth, x => pct(x), 1, true],
-    ["Capital share of household income", B.capital_income_share_of_income, S.capital_income_share_of_income, x => pct(x), 1, false],
-    ["Capital share of top-10% income", B.top10_capital_income_share_of_income, S.top10_capital_income_share_of_income, x => pct(x), 1, false],
-    ["Return on risky capital", B.r_risky, S.r_risky, x => pct(x, 2), 1, false],
-    ["Safe interest rate", B.r_safe, S.r_safe, x => pct(x, 2), 1, false],
-    ["Equity / effective wealth, κ", B.risky_share, S.risky_share, x => x.toFixed(2), 0, false],
-    ["Capital rental rate, R", B.capital_rental, S.capital_rental, x => pct(x, 2), 1, false],
-    ["Automation capital payments, % of output", B.shares.automation_capital, S.shares.automation_capital, x => pct(x), 1, false],
-    ["Augmentation capital payments, % of output", B.shares.augmentation_capital, S.shares.augmentation_capital, x => pct(x), 1, false],
-    ["Markup profits, % of output", B.shares.product_profit, S.shares.product_profit, x => pct(x), 1, false],
-  ];
-  document.getElementById("tblIneq").innerHTML = `<tr><th></th><th>Before AI</th><th>With AI</th><th>Change</th></tr>` +
-    rows.map(([l, b, s, f, isPct, colored]) => {
-      const d = s - b, cls = (!colored || Math.abs(d) < 1e-4) ? "" : (d > 0 ? "up" : "down");
-      const txt = isPct ? sgnPP(d, 2) : (d >= 0 ? "+" : "−") + Math.abs(d).toFixed(3);
-      return `<tr><td>${l}</td><td>${f(b)}</td><td>${f(s)}</td><td class="${cls}">${txt}</td></tr>`;
-    }).join("");
-  document.getElementById("tblParams").innerHTML = `<tr><th>Decile</th><th>Feasible α</th><th>Used αθ</th><th>Gain G</th><th>Compute m</th><th>Aug. use z</th><th>Markdown τ</th><th>Wage change</th></tr>` +
-    D.alpha.map((a, i) => `<tr><td>${i + 1}</td><td>${pct(D.alpha_baseline[i], 0)} → ${pct(a, 0)}</td>
-      <td>${pct(D.realized_automation[i], 1)}</td><td>${D.augmentation_gain[i].toFixed(3)}×</td>
-      <td>${D.augmentation_capital[i].toFixed(3)}</td><td>${pct(D.augmentation_adoption[i], 0)}</td>
-      <td>${pct(D.markdown_baseline[i], 1)} → ${pct(D.markdown[i], 1)}</td>
-      <td>${sgnPct(D.wage_change[i], 1)}</td></tr>`).join("");
-  const tierLabels = { limited: "Limited (T4)", modest: "Modest (T3–T4)", broad: "Broad (T2–T4)" };
-  document.getElementById("paramNote").innerHTML =
-    `Equity participation χ: <b>${pct(B.chi, 1)} → ${pct(S.chi, 1)}</b>. ${tierLabels[out.inputs.tier] || tierLabels[state.tier]} tier.
-     λ<sub>A</sub> = ${state.lam_a.toFixed(2)}, λ<sub>P</sub> = ${state.lam_p.toFixed(2)}, c<sub>P</sub> = ${state.c_p.toFixed(2)}, ξ = ${state.xi.toFixed(2)}.
-     Compute m is capital per unit of augmented task output; z is the fraction of remaining tasks using augmentation.
-     Effective wealth includes financial assets and the present value of wages. Net worth is financial assets.
-     Maximum equilibrium residual: ${out.max_residual.toExponential(1)}.`;
 }
 const sum = a => a.reduce((s, x) => s + x, 0);
 
@@ -738,26 +579,6 @@ function drawGauge(before, after) {
   document.querySelector("#gBefore text").setAttribute("opacity", close ? 0 : 1);
 }
 
-// ------------------------------------------------------------ ribbon
-function drawRibbon(b, s) {
-  const keys = [["labor", C.labor], ["ordinary_capital", C.capital], ["markdown_profit", C.markdown], ["product_profit", C.other]];
-  const svg = document.getElementById("ribbon"), L = 74, R = 438, W = R - L, h = 48, y1 = 10, y2 = 148;
-  const seg = sh => { let acc = 0; return keys.map(([k]) => { const a = acc; acc += sh[k]; return [L + a * W, L + acc * W, sh[k]]; }); };
-  const A = seg(b), Z = seg(s);
-  let g = `<text x="0" y="${y1 + h / 2 + 4}" font-size="13" font-weight="600" fill="${C.ink}" font-family="Inter,sans-serif">Before AI</text>
-           <text x="0" y="${y2 + h / 2 + 4}" font-size="13" font-weight="600" fill="${C.ink}" font-family="Inter,sans-serif">With AI</text>`;
-  keys.forEach(([k, col], i) => {
-    const [a0, a1] = A[i], [z0, z1] = Z[i];
-    g += `<path d="M${a0},${y1 + h} L${a1},${y1 + h} C${a1},${(y1 + h + y2) / 2} ${z1},${(y1 + h + y2) / 2} ${z1},${y2}
-           L${z0},${y2} C${z0},${(y1 + h + y2) / 2} ${a0},${(y1 + h + y2) / 2} ${a0},${y1 + h} Z" fill="${col}" opacity=".16"/>`;
-  });
-  [[A, b, y1], [Z, s, y2]].forEach(([P, sh, yy]) => keys.forEach(([k, col], i) => {
-    const [p0, p1, v] = P[i], w = Math.max(0, p1 - p0 - 2);
-    g += `<rect x="${p0 + 1}" y="${yy}" width="${w}" height="${h}" rx="4" fill="${col}"><title>${pct(v)}</title></rect>`;
-    if (w > 30) g += `<text x="${p0 + 1 + w / 2}" y="${yy + h / 2 + 5}" font-size="13" font-weight="700" fill="#fff" text-anchor="middle" font-family="Inter,sans-serif">${pct(v, 0)}</text>`;
-  }));
-  svg.innerHTML = g;
-}
 
 // ------------------------------------------------------------ chart helpers
 function opts(scales, label) {
