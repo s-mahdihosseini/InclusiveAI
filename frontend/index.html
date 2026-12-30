@@ -72,7 +72,8 @@
   .hero h1 { font-family: var(--serif); font-weight: 700; font-size: clamp(2.1rem, 4.4vw, 3.5rem); line-height: 1.05;
              letter-spacing: -1px; margin: 14px 0 18px; }
   .hero h1 em { font-style: italic; color: var(--gold); font-weight: 600; }
-  .hero p.lede { font-family: var(--serif); font-size: 1.18rem; line-height: 1.6; color: rgba(255,255,255,.82); max-width: 620px; }
+  .hero p.lede { font-family: var(--serif); font-size: 1.18rem; line-height: 1.6; color: rgba(255,255,255,.82); max-width: 620px;
+                 text-align: justify; hyphens: auto; }
   .hero .cta { margin-top: 26px; display: inline-flex; align-items: center; gap: 10px; background: var(--gold); color: var(--navy);
                font-weight: 700; font-size: .9rem; padding: 12px 20px; border-radius: 999px; text-decoration: none; }
   .hero .cta:hover { filter: brightness(1.06); }
@@ -186,7 +187,7 @@
   .chip.flat { background: var(--line2); color: var(--ink2); }
   .gauge { width: 100%; display: block; margin-top: 10px; }
   .gauge .mk { transition: transform .6s cubic-bezier(.2,.8,.2,1); }
-  .verdict .story { font-family: var(--serif); font-size: 1.12rem; line-height: 1.6; color: var(--ink); }
+  .verdict .story { font-family: var(--serif); font-size: 1.12rem; line-height: 1.6; color: var(--ink); text-align: justify; hyphens: auto; }
   .verdict .story b { font-weight: 700; }
 
   .kpis { display: grid; grid-template-columns: repeat(4, 1fr); gap: 0; margin-top: 22px; border-top: 1px solid var(--line); }
@@ -269,9 +270,9 @@
       </a>
       <div class="kicker">Interactive model</div>
       <h1>What does <em>your</em> view of AI imply for inequality?</h1>
-      <p class="lede">Answer four questions about whose work AI replaces, whom it makes more productive,
-        who owns it, and how much power employers have over wages. A calibrated general-equilibrium
-        model turns your answers into long-run wages, profits, returns, and the distribution of income and wealth.</p>
+      <p class="lede">Four questions about who AI replaces, who it makes more productive, who owns it, and how
+        much power employers have. A general-equilibrium model turns your answers into long-run wages,
+        returns, and inequality.</p>
       <a class="cta" href="#answers">Start with question 1 <span aria-hidden="true">↓</span></a>
     </div>
     <div class="pipeline" aria-label="How the page works">
@@ -313,8 +314,7 @@
 
       <div class="card panel">
         <h2>Who gains, across the income distribution</h2>
-        <p class="dek">Change in average income in each income group, as a percent of that group's income before AI.
-          Each bar splits the change into labor income and capital income; the dot is the total.</p>
+        <p class="dek">Percent change in each group's average income. Bars split it into labor and capital income; the dot is the total.</p>
         <div class="legend">
           <span><i style="background:var(--labor)"></i>Labor income</span>
           <span><i style="background:var(--capital)"></i>Capital income</span>
@@ -336,11 +336,11 @@
             <span><i style="background:var(--other)"></i>Markup profits</span>
           </div>
           <svg class="ribbon" id="ribbon" viewBox="0 0 440 206" role="img" aria-label="Factor shares before and with AI"></svg>
-          <p class="note" id="ribbonNote">Markdown profits are the gap between labor’s resource value and wage payments; markup profits come from firms pricing above cost.</p>
+          <p class="note" id="ribbonNote">Markdown profits: labor’s value above the wages paid. Markup profits: prices above cost.</p>
         </div>
         <div class="card panel">
           <h2>Wages by occupation</h2>
-          <p class="dek">Percent change in each wage decile's wage. Deciles rank occupations by their pre-AI wage.</p>
+          <p class="dek">Percent wage change by pre-AI wage decile.</p>
           <div class="chartbox" style="height:248px"><canvas id="chWages"></canvas></div>
         </div>
       </div>
@@ -368,22 +368,19 @@
         <h2>How the model works</h2>
         <div class="how-grid">
           <div class="how-item"><div class="q-icon"></div><h3>Tasks</h3>
-            <p>Workers in ten wage groups perform tasks. Automation uses capital to perform a task; augmentation combines
-              workers with AI capital to save time. Firms compare capital costs with the value of labor time freed for other tasks.
-              We use O*NET task data, the exposure measures of Eloundou et al., and the updated automation ratings of
-              Hosseini and Lichtinger. Questions 1–2 change how these opportunities vary across wage groups.</p></div>
+            <p>Workers in ten wage groups perform tasks. Capital can take over a task (automation) or help a worker do it
+              faster (augmentation); firms adopt either when it costs less than the labor time it frees. Questions 1–2 shift
+              these opportunities across wage groups (task data: O*NET, Eloundou et al., Hosseini and Lichtinger).</p></div>
           <div class="how-item"><div class="q-icon c4"></div><h3>Wages and profits</h3>
-            <p>Workers receive a fraction of labor’s resource value. The remaining fraction becomes
-              markdown profit. Redistribution changes saving and capital accumulation. The wage-sharing setting connects markdowns to augmentation; question 4 adjusts employer power by
-              wage group. Firms also charge a product markup that generates profits equal to 3 percent of output.</p></div>
+            <p>Workers receive a fraction of labor’s value; the rest is markdown profit, which changes saving and capital
+              accumulation. Question 4 sets employer power by wage group. Firms also charge a product markup worth
+              3 percent of output.</p></div>
           <div class="how-item"><div class="q-icon c3"></div><h3>Ownership</h3>
-            <p>Capital, AI, and both kinds of profit are held as risky equity that only some households own; the rest
-              save in safe bonds. Equity returns, borrowing, and saving determine the distribution of assets and capital
-              income. Question 3 sets the share with access to equity.</p></div>
+            <p>Capital and profits are risky equity held by the households with access to it; the rest hold safe bonds.
+              Returns and saving determine who owns what. Question 3 sets the share with access.</p></div>
           <div class="how-item"><div class="q-icon" style="background:#eef0f4;color:#4a5262"></div><h3>The comparison</h3>
-            <p>We build on Moll, Rachel, and Restrepo (2022), keeping their household and asset-market calibration.
-              Each result compares the calibrated pre-AI economy with a long-run equilibrium under your assumptions.
-              Advanced settings and the paper presets show the technology, wage-sharing, and participation inputs.</p></div>
+            <p>Built on Moll, Rachel, and Restrepo (2022). Each result compares the calibrated pre-AI economy with the
+              long-run equilibrium under your assumptions; the paper’s scenarios are available as presets.</p></div>
         </div>
       </div>
     </section>
@@ -613,9 +610,8 @@ function render(out) {
   const top = S.percentiles.total[10] / B.percentiles.total[10] - 1;
   const dir = Math.abs(dG) < 0.003 ? "leaves income inequality roughly where it is" : (dG > 0 ? "makes income more unequal" : "makes income more equal");
   document.getElementById("story").innerHTML =
-    `Under these assumptions, output changes by <b>${sgnPct(S.output / B.output - 1)}</b> and the economy ${dir}.
-     Average income changes by <b>${sgnPct(low)}</b> for the bottom half and by <b>${sgnPct(top)}</b> for the top 1 percent.
-     Workers’ share of output goes from ${pct(B.shares.labor, 0)} to <b>${pct(S.shares.labor, 0)}</b>.`;
+    `Output changes by <b>${sgnPct(S.output / B.output - 1)}</b> and the economy ${dir}:
+     average income changes by <b>${sgnPct(low)}</b> for the bottom half and by <b>${sgnPct(top)}</b> for the top 1 percent.`;
 
   document.getElementById("kpis").innerHTML = [
     ["Top 10% income share", S.top10_income, B.top10_income, x => pct(x), true],

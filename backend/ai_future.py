@@ -86,7 +86,7 @@ QUESTIONS = [
     {
         "id": "auto",
         "title": "Which jobs will AI automate more?",
-        "text": "Which jobs have more tasks that AI could carry out? Firms choose whether to automate at equilibrium costs.",
+        "text": "Which jobs have more tasks that AI could take over?",
         "has_data_option": True,
         "options": [
             "Mostly low-wage jobs", "Somewhat more low-wage jobs", "Evenly across jobs",
@@ -97,7 +97,7 @@ QUESTIONS = [
     {
         "id": "aug",
         "title": "Which workers will AI make more productive?",
-        "text": "Think of tasks that stay with people but get done faster or better with AI.",
+        "text": "Tasks that stay with people but get done faster with AI.",
         "has_data_option": True,
         "options": [
             "Mostly low-wage workers", "Somewhat more low-wage workers", "Evenly across workers",
@@ -108,7 +108,7 @@ QUESTIONS = [
     {
         "id": "own",
         "title": "Who will own the companies and capital that run AI?",
-        "text": "The baseline gives 6.6 percent of households access to risky business equity. Wider access changes saving and ownership concentration.",
+        "text": "Today 6.6 percent of households hold risky business equity.",
         "has_data_option": False,
         "options": [
             "Much narrower access", "Narrower access", "Baseline access",
@@ -121,7 +121,7 @@ QUESTIONS = [
         "id": "mp",
         "title": "How much power will employers have over wages?",
         "text": "Employers with market power pay workers less than the value they produce. "
-                "Answer separately for low-wage and high-wage workers. Wage markdowns shift income from workers to owners and can change capital accumulation.",
+                "Answer separately for low- and high-wage workers.",
         "has_data_option": False,
         "options": ["Much weaker", "Weaker", "Baseline multiplier", "Stronger", "Much stronger"],
         "values": [MARKDOWN_MULTIPLIER[k] for k in range(-2, 3)],
