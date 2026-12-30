@@ -64,7 +64,8 @@
   .bar nav a.active { color: var(--navy); background: #fff; }
 
   .hero { position: relative; z-index: 1; max-width: 1240px; margin: 0 auto; padding: 44px 56px 76px; }
-  .hero > div { max-width: 980px; }
+  .hero > div { max-width: none; }
+  @media (min-width: 900px) { .hero h1 { white-space: nowrap; } }
   .kicker { display: inline-flex; align-items: center; gap: 8px; font-size: .72rem; font-weight: 700; letter-spacing: 1.6px;
             text-transform: uppercase; color: var(--gold); }
   .kicker::before { content: ""; width: 22px; height: 2px; background: var(--gold); }
@@ -432,7 +433,7 @@ function syncControls() {
       const w = d.querySelector(".dial-track").clientWidth - 28, pos = 14 + (v + 2) / 4 * w, mid = 14 + w / 2;
       fill.style.left = Math.min(pos, mid) + "px"; fill.style.width = Math.abs(pos - mid) + "px";
     }
-    d.querySelector(".dial-value").textContent = isCustom ? `Custom participation: ${pct(state.chi, 1)}` : (isData ? "Default" : opts[v + 2]);
+    d.querySelector(".dial-value").textContent = isCustom ? `Custom participation: ${pct(state.chi, 1)}` : (isData ? "" : opts[v + 2]);
   });
   document.querySelectorAll("[data-datafor]").forEach(p => p.classList.toggle("on", state[p.dataset.datafor] === "data"));
   ["lam_a", "lam_p", "c_p", "xi"].forEach(id => { document.getElementById(id).value = state[id]; document.getElementById("v-" + id).textContent = state[id].toFixed(2); });
@@ -442,6 +443,17 @@ function syncControls() {
 }
 window.addEventListener("resize", () => { if (META) syncControls(); });
 function schedule(delay = 110) { ++reqId; clearTimeout(timer); timer = setTimeout(solve, delay); }
+// Keep the headline on one line on wide screens: shrink the font only if it would overflow.
+function fitHeadline() {
+  const h = document.querySelector(".hero h1"); if (!h) return;
+  h.style.fontSize = "";
+  if (window.innerWidth < 900) return;
+  const cap = parseFloat(getComputedStyle(h).fontSize), avail = h.parentElement.clientWidth;
+  if (h.scrollWidth > avail) h.style.fontSize = (cap * avail / h.scrollWidth * 0.98) + "px";
+}
+window.addEventListener("resize", fitHeadline);
+if (document.fonts && document.fonts.ready) document.fonts.ready.then(fitHeadline);
+fitHeadline();
 
 // ------------------------------------------------------------ previews
 function profileSVG(profile, data, color) {
